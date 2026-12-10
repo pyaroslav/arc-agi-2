@@ -9,6 +9,12 @@ sample size and an explicit significance verdict.**
 submissions: fifteen across five configurations, then a long same-code rerun series
 that measures leaderboard noise; see §3, §7 and §9. Linked submission: 33.06 (submission
 57502566), the best of the 79 scored through Oct 26, 2026.*
+
+*Postscript, December 10, 2026: after the competition closed, Kaggle revealed each
+submission's score on the private half of the hidden test set. Those scores reverse the two
+leaderboard inversions reported in the Abstract, §1, §5, §7, §9 and §11; see the Postscript
+after §11. The text through §11 is as submitted on October 31, 2026 (preserved as
+`docs/PAPER_submitted_2026-10-31.pdf`).*
 <!-- Score line is date-anchored (through Oct 26, 2026); the linked ID stays 57502566. Optional post-Nov 2 refresh: re-pull docs/lb_draws.csv, update the draw statistics in §7, re-render PAPER.pdf. Keep in sync with docs/WRITEUP_KAGGLE.md. -->
 
 ---
@@ -535,6 +541,82 @@ stronger base on better synthetic data — where "better" is beyond what a singl
 can generate or absorb — not more search and not more parameters. Our most useful
 contribution is the measured map of the dead ends, now with two of its edges
 leaderboard-verified.
+
+---
+
+## Postscript (December 2026): the private half
+
+*Added December 10, 2026, after the competition closed and the results were published.
+Sections 1–11 are the text as submitted on October 31, 2026 (preserved as
+`docs/PAPER_submitted_2026-10-31.pdf`); this section is the correction of record for the
+leaderboard claims they contain.*
+
+**What became visible.** The ARC-AGI-2 competition closed on November 2, 2026. Kaggle then
+revealed each submission's score on the *private* half of the hidden test set (about half of
+the tasks; the public leaderboard used the other half) and computed the final standings from
+it. Every one of our 86 scored first-party submissions now carries both numbers
+(`docs/lb_draws.csv`, column `private_score`, pulled through the Kaggle CLI on December 10,
+2026); `scripts/private_half_stats.py` reproduces every figure below.
+
+**Scores and noise.** Private scores run about 7 pp below public scores for every
+configuration. The same-code series of §7 (65 draws of kernel v4) scores 22.21 ± 1.31 on the
+private half against 29.52 ± 1.30 on the public half: rerun noise is the same size on both
+halves, and scheduling remains neutral (kernel v1 22.78, kernel v4 22.21, the unmodified
+engine 22.26). Within that series a draw's public score barely predicts its private score
+(r = 0.20, n = 65); across all 86 runs r = 0.25; across the six configuration means with
+n ≥ 2, r = 0.68.
+
+| Configuration | n | Public | Private | Δ private vs same-code |
+|---|---|---|---|---|
+| Same-code series, kernel v4 (§7) | 65 | 29.52 ± 1.30 | 22.21 ± 1.31 | — |
+| Kernel v1, baseline + fallback | 7 | 29.62 ± 1.81 | 22.78 ± 1.15 | +0.6 |
+| Unmodified engine (v10–v13) | 4 | 28.57 ± 1.20 | 22.26 ± 0.59 | +0.0 |
+| Two-epoch TTT recipe (§7) | 4 | 28.16 ± 0.79 | 25.11 ± 1.28 | **+2.9** (4.4 SE) |
+| Cross-run-pooling fork (§5) | 3 | 29.86 ± 0.83 | 25.79 ± 1.05 | **+3.6** (4.7 SE) |
+| Our `transformers`+`peft` port, shallow (v7, v9) | 2 | 24.59 ± 0.59 | 19.72 ± 1.77 | −2.5 |
+| Our port, deep pool (v8) | 1 | 19.17 | 20.14 | −2.1 |
+
+**The two inversions reverse.** The Abstract, §1 (contribution 3), §7 and §11 report two
+local gains that regressed on the leaderboard; §5 (sentence added October 30) reports a
+pooling kernel that scored no better than our single-pass series; §9 calls the sign of the
+deep-pool regression robust. Those sentences are left as submitted. On the private half:
+
+- *TTT depth.* The two-epoch recipe, measured +3.6 pp paired locally (n = 138) and reported
+  in §7 as "transferred as ≈ −1 pp", scores **+2.9 pp** above the same-code private series
+  (+2.3 against kernel v1, beside which it was deployed in August; +2.85 against the
+  unmodified engine). With n = 4 against n = 65 that is 4.4 standard errors: the private
+  half shows the direction, and roughly the size, of the local paired estimate.
+- *Cross-run pooling.* The public three-pass pooling kernel of §5 scores **+3.6 pp** above our
+  single-pass series on the private half (n = 3; 4.7 SE) where the public half showed +0.3.
+  The caveat of §5 stands: this compares two kernels, not pooling within one pipeline, so it
+  bounds the transfer, not the local +4.3 pp coverage gain.
+- *Deep pool.* The −5.8 pp public regression (Abstract, §7) does not appear on the private
+  half: the deep run's 20.14 sits inside our shallow port's own two-draw private range
+  (18.47–20.97). With one draw per arm neither half establishes a sign; the headline
+  regression was a single-draw difference, which the same-code series measured later in §7
+  (sd 1.3, a range of about 7 pp over 65 draws) never supported.
+
+**Selection.** The final standing uses the two runs with the best public scores. Our linked
+33.06 (submission 57502566) scored 24.17 on the private half and the August draw at 31.94
+scored 22.50, so the final private score is 24.17. The best private run of the study, 26.81,
+is a two-epoch-recipe draw whose public score of 27.64 fell below the same-code median and
+was never a candidate. Selecting by the public half cost about 1 pp against the two-epoch
+configuration's mean and 2.6 pp against its best draw.
+
+**What stands and what falls.** Standing: the coverage-vs-selection decomposition (§5,
+local), the saturation of the inference-time levers (§4), the time result (§7), same-code
+rerun noise of ±1.3 pp on either half, scheduling neutrality, placeholder hygiene, and the
+engine effect in direction (same model, +2.5 pp over our port on the private half with
+port n = 2, against +4–5 pp public). Falling: the lesson that locally measured recipe gains
+*invert* on the leaderboard, and the inference that tuning on public-eval pairs overfits the
+public distribution. For the two-epoch recipe the two halves disagree by 4.3 pp (−1.4 vs
++2.9, n = 4 each), about 4.5 standard errors of the difference: more than rerun noise, so
+the halves differ in which tasks the recipe helps; for the pooling fork the disagreement is
+3.2 pp (about 3 SE). Of three ~120-task sets — the public-eval set behind the local pairs,
+the public leaderboard half and the private half — two show a gain of 3–4 pp and one shows
+a small loss. The corrected lesson: recipe effects of 2–4 pp are task-set-specific at the
+120-task scale, a result on one half is a sample of one in either direction, and the
+inversions this paper reported were that sample.
 
 ---
 

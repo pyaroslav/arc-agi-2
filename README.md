@@ -13,6 +13,18 @@ synthetic ARC data → **test-time train** a per-task LoRA → **batched-DFS dec
 > is currently unreachable offline (best ever = 24%); the 77–95% public numbers
 > use frontier APIs banned in the Kaggle sandbox. See `plans/…goblet.md`.
 
+## Post-competition note (December 2026)
+
+The competition closed Nov 2, 2026; Kaggle then revealed private-half scores for all 86 of
+our leaderboard runs (`docs/lb_draws.csv`, column `private_score`). Final private score
+**24.17** (public 33.06). The private half **reverses the paper's two leaderboard
+inversions**: the two-epoch TTT recipe is +2.9 pp and the cross-run-pooling fork +3.6 pp
+above the same-code private series (n = 4 and 3 vs 65, sd 1.3). See the Postscript at the
+end of `docs/PAPER.md` (PDF `docs/PAPER.pdf`; the as-submitted version is
+`docs/PAPER_submitted_2026-10-31.pdf`) and `scripts/private_half_stats.py`. Paper-track
+results were published Dec 4, 2026 (arcprize.org/competitions/2026); this paper was not
+among the awarded entries.
+
 ## Status
 - [x] Repo scaffold + official ARC-AGI-2 data (1000 train / 120 eval); core modules + tests (9/9 green)
 - [x] GPU toolchain validated on Blackwell/CUDA13 (bf16 + SDPA + peft LoRA; no unsloth/flash-attn needed)

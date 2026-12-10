@@ -2,7 +2,7 @@
 
 Written 2026-12-10, after the private scores and results were published. Parts of the
 submitted paper are contradicted here (section 4). `docs/PAPER.md` has its own correction in
-its December 2026 postscript. Reusable rules are in `KAGGLE/COMPETITION_PLAYBOOK.md`.
+its December 2026 postscript. Reusable rules are in [`COMPETITION_PLAYBOOK.md`](COMPETITION_PLAYBOOK.md).
 
 Labels: **[S]** stated by the linked source, **[M]** measured in our own data, **[I]** our inference.
 
@@ -38,9 +38,9 @@ The common recipe among the agent teams:
 
 1. **Strong general model.** Chen's same-protocol comparison on public tasks: Qwen3.5-35B 12.9, Qwen3.8-27B ~59, Flash-Next 88.6; their best fine-tuned 35B reached 42.8. [S]
 2. **Code plus verification.** The model writes `transform(grid)`, runs it on the training pairs, and fixes it. For yu_kuo14, verified programs were right 73% of the time and unverified forced answers 4%. [S]
-3. **Simple harness.** Tufa found most harness details barely mattered. Image input, summarizing at the context limit, and returning two grids per pass did help. [S]
+3. **Simple harness.** Tufa found most harness details barely mattered. Summarizing at the context limit and returning two grids per pass did help. The top two disagree on grid input: Tufa's agent did best with images, while Chen's image-only variant scored 51.9 against 85.3 with readable grid values. [S]
 4. **Inference engineering.** Prune 512 experts to 224-448, quantize to 2-4 bits, use speculative decoding, keep cache and embedding tables in host RAM, and run many agents at once (32-128 among the teams above) for roughly 450-1,100 tokens/s. [S]
-5. **Independent attempts, then a vote or refiner.** In Chen's test a second independent solver added 6.1 points and a refiner 2.9; a verifier in place of the second solver lost 6.0. [S]
+5. **Independent attempts, then a vote or refiner.** In Chen's test a second independent solver added 6.1 points and a refiner 2.9; a verifier in place of the second solver lost 6.0. Longer budgets also helped (about 77 at 100k tokens, 85-86 at 1M, not an isolated test). Tufa saw no gain from allowing 10 passes instead of 2. [S]
 
 Training was a second route, not the only one. nvbanana reached
 [77 public with Qwen3-4B](https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/discussion/755217),
@@ -52,7 +52,7 @@ them slow to consider other models.
 | Date (2026) | Public signal | What we were doing |
 |---|---|---|
 | Aug 3 | - | Our **ARC-AGI-3 project** recorded that "offline LLM infeasible" was wrong |
-| ~Aug 13 | Qwen3.8-27B released | Depth tuning on the 4B model |
+| Aug 5-15 | Qwen3.8-27B appeared ([repo](https://huggingface.co/Qwen/Qwen3.8-27B) created Aug 5); the ARC-AGI-3 leaderboard jumped Aug 14-15 | Depth tuning on the 4B model |
 | Aug 16 | - | Our **ARC-AGI-3 project** logged "the Qwen 3.8 wave" and switched to it |
 | Aug 26 | Flash-Next weights released ([model](https://huggingface.co/Qwen/Qwen3.8-Flash-Next)); [4-bit version](https://huggingface.co/Intel/Qwen3.8-Flash-Next-W4A16-AutoRound) within days | Daily reruns of one notebook |
 | Sep 2-26 | - | Three weeks on continued training of the 4B (result: -4.6 pp) |
@@ -69,7 +69,7 @@ On Oct 13 there were 20 days left, the same length as Kulak's whole run.
 
 | Configuration | n | Public mean | Private mean |
 |---|---|---|---|
-| Main engine (v1/v16) | 73 | 29.52 | 22.27 (sd 1.28) |
+| Main engine (all fallback-cell runs; `PAPER.md` splits these by kernel version) | 73 | 29.52 | 22.27 (sd 1.28) |
 | Triple-pass pooling | 3 | 29.86 | 25.79 |
 | Two-epoch test-time training | 4 | 28.16 | 25.11 |
 | Own port, shallow | 2 | 24.59 | 19.72 |

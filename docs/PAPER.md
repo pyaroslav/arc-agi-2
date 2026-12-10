@@ -12,8 +12,8 @@ that measures leaderboard noise; see §3, §7 and §9. Linked submission: 33.06 
 
 *Postscript, December 10, 2026: after the competition closed, Kaggle revealed each
 submission's score on the private half of the hidden test set. Those scores reverse the two
-leaderboard inversions reported in the Abstract, §1, §5, §7, §9 and §11; see the Postscript
-after §11. The text through §11 is as submitted on October 31, 2026 (preserved as
+leaderboard inversions reported in the Abstract, §1, §7, §9 and §11 and the §5 pooling
+result; see the Postscript after §11. The text through §11 is as submitted on October 31, 2026 (preserved as
 `docs/PAPER_submitted_2026-10-31.pdf`).*
 <!-- Score line is date-anchored (through Oct 26, 2026); the linked ID stays 57502566. Optional post-Nov 2 refresh: re-pull docs/lb_draws.csv, update the draw statistics in §7, re-render PAPER.pdf. Keep in sync with docs/WRITEUP_KAGGLE.md. -->
 
@@ -547,7 +547,7 @@ leaderboard-verified.
 ## Postscript (December 2026): the private half
 
 *Added December 10, 2026, after the competition closed and the results were published.
-Sections 1–11 are the text as submitted on October 31, 2026 (preserved as
+Everything above this section is the text as submitted on October 31, 2026 (preserved as
 `docs/PAPER_submitted_2026-10-31.pdf`); this section is the correction of record for the
 leaderboard claims they contain.*
 
@@ -558,8 +558,10 @@ it. Every one of our 86 scored first-party submissions now carries both numbers
 (`docs/lb_draws.csv`, column `private_score`, pulled through the Kaggle CLI on December 10,
 2026); `scripts/private_half_stats.py` reproduces every figure below.
 
-**Scores and noise.** Private scores run about 7 pp below public scores for every
-configuration. The same-code series of §7 (65 draws of kernel v4) scores 22.21 ± 1.31 on the
+**Scores and noise.** Private scores run 6–7 pp below public scores for the three single-pass
+engine configurations, 3–5 pp below for the two-epoch recipe, the pooling fork and our port,
+and the deep-pool run scored higher on the private half: the gap is smallest for exactly the
+configurations the paper reported as inverted. The same-code series of §7 (65 draws of kernel v4) scores 22.21 ± 1.31 on the
 private half against 29.52 ± 1.30 on the public half: rerun noise is the same size on both
 halves, and scheduling remains neutral (kernel v1 22.78, kernel v4 22.21, the unmodified
 engine 22.26). Within that series a draw's public score barely predicts its private score

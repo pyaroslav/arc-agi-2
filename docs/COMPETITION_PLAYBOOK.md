@@ -70,5 +70,5 @@ Check whether the problem has changed before optimizing your answer to it.
 - Before saying a goal is unreachable or what leaders are using, check the forum and new notebooks (sorted by date) that day, and cite what you found. Otherwise say "I don't know".
 - Date every claim about the competition. Re-verify any older than 30 days before relying on it.
 - When I ask how to improve, give at least one option that replaces the current approach, with its cheapest test.
-- Read KAGGLE/COMPETITION_PLAYBOOK.md at the start of a project and during each weekly review.
+- Read KAGGLE/COMPETITION_PLAYBOOK.md (already in KAGGLE/CLAUDE.md, which every project here inherits) at the start of a project and during each weekly review.
 ```
